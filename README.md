@@ -31,7 +31,7 @@ Use these example prompts in order in the same HTML, CSS, and JavaScript project
 
 > Create a full-screen opening animation called **IS351 Signature**. Center the small IS icon above the wordmark and put the Project Management subtitle underneath. Reveal `IS` first and `351` a beat later. In light mode use dark brown (`#35281d`) for `IS` and warm brown (`#75583d`) for `351`. In dark mode use cream (`#f2e6d4`) and sand (`#d9bc99`). Follow with a short, thin underline under the wordmark. Hold the intro for about 1.5 seconds, then fade into the chooser over 200 ms. Add a replay button and let Escape dismiss the intro. Skip automatic playback when reduced motion is enabled and show a still version on request.
 
-## Try the preview
+## Run the preview locally
 
 Requires Node.js 22 or newer and no dependencies.
 
@@ -39,7 +39,9 @@ Requires Node.js 22 or newer and no dependencies.
 npm run preview
 ```
 
-Open [localhost:3510](http://127.0.0.1:3510/) to switch between light and dark mode or replay the intro. Run `npm run check` to check the JavaScript modules.
+Open the preview in your browser to switch between light and dark mode or replay the intro. [Open the local preview](http://127.0.0.1:3510/)
+
+Run `npm run check` to verify the JavaScript syntax.
 
 ### Theme applied to a content page
 
