@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const directories = ['..', '../api', '../assets', '../scripts', '../server'];
+const directories = ['..', '../scripts'];
 let checked = 0;
 for (const path of directories) {
  const dir = new URL(path + '/', import.meta.url);

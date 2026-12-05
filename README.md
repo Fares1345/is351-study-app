@@ -1,45 +1,36 @@
-# IS351 Study App
+# IS351 Theme
 
-A bilingual study web app for a project management course. It gives students a place to review the material, practice with feedback, check their readiness in a mock exam, and challenge classmates in a shared room.
+A theme showcase for an Arabic-first study interface. The preview includes the warm color palette, the RTL exam chooser, drifting sand, and the **IS351 Signature** opening animation.
 
-[Open the live app](https://is351-vercel.vercel.app/)
+[See the original website](https://is351-vercel.vercel.app/)
 
-An Arabic study app for Project Management with summaries, practice, mock exams, and friend challenges. The course questions are in English.
+![IS351 exam chooser with warm colors and color-coded study features](docs/chooser.jpg)
 
-## What the app does
+## How it was made
 
-- Provides separate study areas for the midterm and final, with a chapter index and study roadmap
-- Uses separate question pools for training and mock exams so students can check their readiness after practice
-- Saves bookmarks, attempts, and progress in the browser and supports reviewing missed questions
-- Supports shareable challenge rooms with server-side scoring and Redis-backed room state
-- Includes an Arabic RTL interface, accessible keyboard navigation, and reduced-motion support
+- **Color and layout.** CSS custom properties hold the sand, ivory, and brown palette and its dark-mode counterparts. Logical CSS properties keep the layout aligned in RTL. The four feature labels use separate accent colors so they are easy to scan. [Theme styles](styles.css)
+- **Opening animation.** CSS keyframes reveal `IS` and `351` in two stages, followed by a thin underline. JavaScript controls the 1.5-second intro and the replay button. [Preview controls](theme-preview.js)
+- **Sand.** A canvas animation drifts small grains along the lower part of the screen. It pauses when the tab is hidden and stays still when the system requests reduced motion. [Canvas animation](sand-background.js)
+- **Accessibility.** Native buttons and links retain keyboard focus states. The intro can be dismissed with Escape, and reduced motion skips the automatic intro.
 
-## Screenshots
+The repository contains the theme preview and screenshots. Course questions, answer keys, slides, and student data are kept outside it.
 
-| Exam selection | Summary library |
-| --- | --- |
-| ![Arabic exam chooser showing the midterm and final ranges and colored study feature labels](docs/chooser.jpg) | ![Midterm summary library with chapter cards and links to open or download summaries](docs/summaries.jpg) |
+## Design choices
 
-## Preview locally
+The comparison produced three opening concepts. The final choice was the **IS351 Signature**, with a different color for the numerals and a longer intro. The feature list became colored labels on the exam chooser.
 
-Requires Node.js 22 or newer. The local preview renders the exam chooser and opens the hosted study sections when selected. Use the live app for quizzes, course materials, and challenge rooms.
+## Try the preview
+
+Requires Node.js 22 or newer and no dependencies.
 
 ```sh
 npm run preview
 ```
 
-Open [localhost:3510](http://127.0.0.1:3510/). Run `npm run check` to check the frontend and server modules.
+Open [localhost:3510](http://127.0.0.1:3510/) to switch between light and dark mode or replay the intro. Run `npm run check` to check the JavaScript modules.
 
-## Code map
+### Theme applied to a content page
 
-| Source | Purpose |
-| --- | --- |
-| `app.js`, `final-app.js` | Arabic UI, navigation, and exam workflows |
-| `core.js`, `final-core.js`, `exam-review.js` | Question selection, scoring, progress, and correction views |
-| `course-roadmap.js`, `study-motion.js` | Study map interactions, focus, and scroll behavior |
-| `challenge.js`, `challenge-view.js` | Challenge lobby, room screens, and results |
-| `api/`, `server/` | Vercel entry points, challenge state, and answer statistics |
-
-The production site runs on Vercel with JavaScript modules in the browser, Node.js API handlers, and Redis-backed shared state. This public portfolio repository includes the interface and application code. Course PDFs, assessment banks, slide-derived topic mappings, and private configuration are managed separately.
+![The same palette and card styles on the live IS351 summary library](docs/summaries.jpg)
 
 Built by **Fares Albukairi**

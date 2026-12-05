@@ -1,9 +1,8 @@
 (() => {
  const canvas = document.getElementById('sand-background');
- const context = canvas.getContext('2d');
+ const context = canvas?.getContext('2d');
  if (!context) return;
 
- const app = document.getElementById('app');
  const root = document.documentElement;
  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
  let grains = [];
@@ -12,18 +11,16 @@
  let frame = 0;
  let previousFrame = 0;
  let elapsed = 0;
- let chooser = false;
 
  function draw() {
   context.clearRect(0, 0, width, height);
+  const distance = width + 32;
   for (const grain of grains) {
-   const distance = width + 32;
    const drift = (grain.offset * distance + elapsed * grain.speed) % distance;
    const x = width + 16 - drift;
-   const y = height * ((chooser ? 0.65 : 0.82) + grain.height * (chooser ? 0.31 : 0.16))
+   const y = height * (0.65 + grain.height * 0.31)
     + Math.sin(elapsed * 0.6 + grain.phase) * grain.lift;
-   const edgeFade = chooser ? 1 : Math.min(1, Math.abs(x / width - 0.5) * 2.2);
-   context.globalAlpha = grain.opacity * edgeFade * (chooser ? 1 : 0.65);
+   context.globalAlpha = grain.opacity;
    context.beginPath();
    context.ellipse(x, y, grain.radius * grain.stretch, grain.radius, -0.16, 0, 2 * Math.PI);
    context.fill();
@@ -44,8 +41,7 @@
   frame = 0;
   previousFrame = 0;
   if (document.hidden) return;
-  chooser = Boolean(app.querySelector('.exam-chooser'));
-  context.fillStyle = getComputedStyle(document.body).getPropertyValue('--study-dust-color').trim();
+  context.fillStyle = getComputedStyle(root).getPropertyValue('--study-dust-color').trim();
   draw();
   if (!reducedMotion.matches) frame = requestAnimationFrame(animate);
  }
@@ -70,7 +66,6 @@
   update();
  }
 
- new MutationObserver(update).observe(app, { childList: true });
  new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
  window.addEventListener('resize', resize, { passive: true });
  document.addEventListener('visibilitychange', update);
