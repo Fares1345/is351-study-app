@@ -15,9 +15,21 @@ A theme showcase for an Arabic-first study interface. The preview includes the w
 
 The repository contains the theme preview and screenshots. Course questions, answer keys, slides, and student data are kept outside it.
 
-## Design choices
+## Prompts to recreate the theme
 
-The comparison produced three opening concepts. The final choice was the **IS351 Signature**, with a different color for the numerals and a longer intro. The feature list became colored labels on the exam chooser.
+Use these example prompts in order in the same HTML, CSS, and JavaScript project.
+
+### 1. Build the Arabic exam chooser
+
+> Build a responsive, Arabic-first exam chooser for **IS351 Project Management**. Set the page to RTL and keep the English wordmark and chapter codes LTR. Use an ivory background (`#f6f0e7`), warm white cards (`#fffaf3`), and a muted brown accent (`#806346`). Add a dark palette with an espresso background (`#211b16`) and a warm tan accent (`#d8bb94`). Follow the system theme by default and provide a theme toggle. Place the headline and the exam chooser side by side on wide screens and stack them on phones. Use two rows for Midterm and Final, with bars on an 11-chapter scale showing CH01–CH04 and CH05–CH11. Below the chooser, show four compact labels for lecture summaries, practice, mock exam, and mistake review. Give them sage, brown, ochre, and terracotta accents. Use section labels and chapter ranges as the preview content.
+
+### 2. Add drifting sand
+
+> Add a soft amber glow near the lower-left corner and drifting sand behind the exam chooser. Draw small grains on a fixed canvas with pointer events disabled. Concentrate them in the lower third of the viewport and let them drift slowly from right to left, with slight variation in speed, size, opacity, and vertical movement. Use fewer grains on phones and cap the canvas pixel ratio. Change the sand color with the theme, pause animation in background tabs, and render a still frame when reduced motion is enabled.
+
+### 3. Create the IS351 Signature intro
+
+> Create a full-screen opening animation called **IS351 Signature**. Center the small IS icon above the wordmark and put the Project Management subtitle underneath. Reveal `IS` first and `351` a beat later. In light mode use dark brown (`#35281d`) for `IS` and warm brown (`#75583d`) for `351`. In dark mode use cream (`#f2e6d4`) and sand (`#d9bc99`). Follow with a short, thin underline under the wordmark. Hold the intro for about 1.5 seconds, then fade into the chooser over 200 ms. Add a replay button and let Escape dismiss the intro. Skip automatic playback when reduced motion is enabled and show a still version on request.
 
 ## Try the preview
 
