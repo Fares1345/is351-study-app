@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+.runtime/
+*.log
+.env*
+content/
+reports/
+past-assessments/
+slides/
+summaries/
+server/challenge-questions.json
+IS351.html

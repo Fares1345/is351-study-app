@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <title>IS351 | لوحة متابعة الأسئلة</title>
+ <link rel="stylesheet" href="styles.css">
+ <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+ <main class="admin-main">
+  <header class="admin-heading">
+   <div>
+    <p class="admin-brand"><bdi>IS351</bdi><span>إدارة الموقع</span></p>
+    <h1>متابعة الأسئلة</h1>
+   </div>
+   <a href="/">العودة للموقع ↗</a>
+  </header>
+  <p id="admin-status" role="status" aria-live="polite"></p>
+  <section id="admin-login" class="panel admin-login" aria-labelledby="login-title">
+   <h2 id="login-title">دخول الإدارة</h2>
+   <form id="login-form">
+    <label for="admin-password">كلمة المرور</label>
+    <input id="admin-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+    <button class="primary" type="submit">دخول</button>
+   </form>
+  </section>
+  <div id="dashboard" hidden>
+   <section class="panel admin-scope" aria-label="نطاق الإحصاءات">
+    <div class="admin-field">
+     <label for="admin-source">نوع المحاولة</label>
+     <select id="admin-source">
+      <option value="all">الكل</option>
+      <option value="bank">التدريب</option>
+      <option value="practice">الاختبارات والكويزات</option>
+     </select>
+    </div>
+    <div class="admin-field">
+     <label for="admin-chapter">الفصل</label>
+     <select id="admin-chapter">
+      <option value="">كل الفصول</option>
+      <option value="1" lang="en">CH01</option>
+      <option value="2" lang="en">CH02</option>
+      <option value="3" lang="en">CH03</option>
+      <option value="4" lang="en">CH04</option>
+      <option value="other">كويزات غير مصنّفة</option>
+     </select>
+    </div>
+    <div class="admin-actions">
+     <button id="refresh" type="button">تحديث</button>
+     <button id="export-csv" type="button">تنزيل CSV</button>
+     <button id="logout" type="button">خروج</button>
+    </div>
+    <p id="updated" class="muted admin-updated"></p>
+   </section>
+   <section class="admin-overview" aria-labelledby="overview-title">
+    <div class="admin-section-heading">
+     <h2 id="overview-title">نظرة على الميد</h2>
+     <p>محاولات مجمّعة دون أسماء، وتشمل إعادة حل السؤال.</p>
+    </div>
+    <dl class="admin-metrics">
+     <div><dt>المحاولات</dt><dd id="total-attempts">0</dd></div>
+     <div><dt>أسئلة عليها محاولات</dt><dd id="measured-questions">0</dd></div>
+     <div><dt>إجابات خاطئة</dt><dd id="total-wrong">0</dd></div>
+     <div><dt>نسبة الخطأ</dt><dd id="total-rate">—</dd></div>
+    </dl>
+    <div class="admin-analysis">
+     <section class="panel admin-priority" aria-labelledby="priority-title">
+      <h3 id="priority-title">أولوية المراجعة</h3>
+      <p id="admin-priority-rule" class="muted"></p>
+      <ol id="admin-review-queue"></ol>
+     </section>
+     <section class="panel admin-chapters" aria-labelledby="chapters-title">
+      <h3 id="chapters-title">نسبة الخطأ حسب الفصل</h3>
+      <ul id="admin-breakdown" class="admin-breakdown"></ul>
+     </section>
+    </div>
+   </section>
+   <section class="admin-question-area" aria-labelledby="question-title">
+    <div class="admin-section-heading">
+     <h2 id="question-title">تفاصيل الأسئلة</h2>
+     <p id="admin-results-count" role="status"></p>
+    </div>
+    <div class="panel admin-question-filters">
+     <div class="admin-field">
+      <label for="admin-search">بحث</label>
+      <input id="admin-search" type="search" placeholder="Question ID or text" dir="ltr" autocomplete="off">
+     </div>
+     <div class="admin-field">
+      <label for="admin-sort">الترتيب</label>
+      <select id="admin-sort">
+       <option value="wrong">الأكثر أخطاءً</option>
+       <option value="errorRate">أعلى نسبة خطأ</option>
+       <option value="attempts">الأكثر محاولات</option>
+      </select>
+     </div>
+     <div class="admin-field">
+      <label for="admin-minimum">أقل عدد محاولات</label>
+      <input id="admin-minimum" type="number" min="0" step="1" value="5">
+     </div>
+    </div>
+    <div id="question-insights"></div>
+    <button id="more-questions" type="button" hidden>عرض المزيد</button>
+   </section>
+  </div>
+ </main>
+ <script type="module" src="admin.js"></script>
+</body>
+</html>
